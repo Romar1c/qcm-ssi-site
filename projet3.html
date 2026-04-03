@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Mini-Projet 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .question {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .options {
+            margin-top: 10px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>QCM Mini-Projet 3 : Attaques Réseau et Applications Web</h1>
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Quelle est l'adresse IP de la machine victime Ubuntu ?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> 192.168.1.10</label>
+                <label><input type="radio" name="q1" value="b"> 192.168.1.5</label>
+                <label><input type="radio" name="q1" value="c"> 192.168.1.101</label>
+                <label><input type="radio" name="q1" value="d"> 192.168.1.1</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>2. Quelle commande lance l'attaque ARP spoofing ?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> arpspoof -i eth0 -t victime passerelle</label>
+                <label><input type="radio" name="q2" value="b"> arpspoof -i eth0 -s victime passerelle</label>
+                <label><input type="radio" name="q2" value="c"> arpspoof -t victime -g passerelle</label>
+                <label><input type="radio" name="q2" value="d"> arpspoof victime passerelle</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>3. Quel outil capture le trafic réseau ?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Wireshark</label>
+                <label><input type="radio" name="q3" value="b"> Nmap</label>
+                <label><input type="radio" name="q3" value="c"> tcpdump</label>
+                <label><input type="radio" name="q3" value="d"> iptables</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>4. Quelle est l'adresse IP de Metasploitable ?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> 192.168.1.101</label>
+                <label><input type="radio" name="q4" value="b"> 192.168.1.10</label>
+                <label><input type="radio" name="q4" value="c"> 192.168.1.5</label>
+                <label><input type="radio" name="q4" value="d"> 192.168.1.1</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>5. Quel niveau de sécurité DVWA est utilisé ?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> Low</label>
+                <label><input type="radio" name="q5" value="b"> Medium</label>
+                <label><input type="radio" name="q5" value="c"> High</label>
+                <label><input type="radio" name="q5" value="d"> Impossible</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>6. Quel payload XSS est injecté ?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> &lt;script&gt;alert(1)&lt;/script&gt;</label>
+                <label><input type="radio" name="q6" value="b"> alert(1)</label>
+                <label><input type="radio" name="q6" value="c"> &lt;img src=x onerror=alert(1)&gt;</label>
+                <label><input type="radio" name="q6" value="d"> javascript:alert(1)</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>7. Quel payload SQL injection est utilisé ?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> 1' or '1'='1 --</label>
+                <label><input type="radio" name="q7" value="b"> ' or 1=1 --</label>
+                <label><input type="radio" name="q7" value="c"> admin' --</label>
+                <label><input type="radio" name="q7" value="d"> SELECT * FROM users</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>8. Quel outil intercepte les requêtes HTTP ?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> Burp Suite</label>
+                <label><input type="radio" name="q8" value="b"> Wireshark</label>
+                <label><input type="radio" name="q8" value="c"> Nmap</label>
+                <label><input type="radio" name="q8" value="d"> Metasploit</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>9. Quel onglet Burp visualise la structure de l'application ?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> Target</label>
+                <label><input type="radio" name="q9" value="b"> Proxy</label>
+                <label><input type="radio" name="q9" value="c"> Repeater</label>
+                <label><input type="radio" name="q9" value="d"> Intruder</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>10. Quel onglet capture les requêtes en direct ?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> Proxy / Intercept</label>
+                <label><input type="radio" name="q10" value="b"> Target</label>
+                <label><input type="radio" name="q10" value="c"> Repeater</label>
+                <label><input type="radio" name="q10" value="d"> Scanner</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>11. Quel onglet modifie et renvoie les requêtes ?</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> Repeater</label>
+                <label><input type="radio" name="q11" value="b"> Proxy</label>
+                <label><input type="radio" name="q11" value="c"> Target</label>
+                <label><input type="radio" name="q11" value="d"> Decoder</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>12. Quelle attaque permet de devenir homme du milieu ?</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> ARP spoofing</label>
+                <label><input type="radio" name="q12" value="b"> DNS spoofing</label>
+                <label><input type="radio" name="q12" value="c"> IP spoofing</label>
+                <label><input type="radio" name="q12" value="d"> MAC spoofing</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>13. Quel protocole est utilisé pour l'attaque ARP ?</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> ARP</label>
+                <label><input type="radio" name="q13" value="b"> ICMP</label>
+                <label><input type="radio" name="q13" value="c"> TCP</label>
+                <label><input type="radio" name="q13" value="d"> UDP</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>14. Quelle table est empoisonnée dans ARP spoofing ?</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> Table ARP</label>
+                <label><input type="radio" name="q14" value="b"> Table de routage</label>
+                <label><input type="radio" name="q14" value="c"> Table DNS</label>
+                <label><input type="radio" name="q14" value="d"> Table MAC</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>15. Quel type de vulnérabilité XSS est testé ?</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> Reflected</label>
+                <label><input type="radio" name="q15" value="b"> Stored</label>
+                <label><input type="radio" name="q15" value="c"> DOM-based</label>
+                <label><input type="radio" name="q15" value="d"> Blind</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>16. Quel type d'injection SQL est utilisé ?</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> Union-based</label>
+                <label><input type="radio" name="q16" value="b"> Error-based</label>
+                <label><input type="radio" name="q16" value="c"> Blind</label>
+                <label><input type="radio" name="q16" value="d"> Time-based</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>17. Quel outil est utilisé pour DVWA ?</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> Metasploitable 2</label>
+                <label><input type="radio" name="q17" value="b"> Metasploit</label>
+                <label><input type="radio" name="q17" value="c"> Kali Linux</label>
+                <label><input type="radio" name="q17" value="d"> Ubuntu</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>18. Quel filtre Wireshark est utilisé pour ICMP ?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> icmp</label>
+                <label><input type="radio" name="q18" value="b"> tcp</label>
+                <label><input type="radio" name="q18" value="c"> udp</label>
+                <label><input type="radio" name="q18" value="d"> arp</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>19. Quelle adresse IP est la passerelle ?</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> 192.168.1.1</label>
+                <label><input type="radio" name="q19" value="b"> 192.168.1.5</label>
+                <label><input type="radio" name="q19" value="c"> 192.168.1.10</label>
+                <label><input type="radio" name="q19" value="d"> 192.168.1.101</label>
+            </div>
+        </div>
+        <div class="question">
+            <p>20. Quel est le but de l'attaque MITM ?</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="a"> Intercepter le trafic</label>
+                <label><input type="radio" name="q20" value="b"> Bloquer le trafic</label>
+                <label><input type="radio" name="q20" value="c"> Modifier les paquets</label>
+                <label><input type="radio" name="q20" value="d"> Tous les above</label>
+            </div>
+        </div>
+        <button type="button" onclick="submitQuiz()">Soumettre le QCM</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'a',
+            q2: 'a',
+            q3: 'a',
+            q4: 'a',
+            q5: 'a',
+            q6: 'a',
+            q7: 'a',
+            q8: 'a',
+            q9: 'a',
+            q10: 'a',
+            q11: 'a',
+            q12: 'a',
+            q13: 'a',
+            q14: 'a',
+            q15: 'a',
+            q16: 'a',
+            q17: 'a',
+            q18: 'a',
+            q19: 'a',
+            q20: 'd'
+        };
+
+        function submitQuiz() {
+            let score = 0;
+            const form = document.getElementById('quizForm');
+            const resultDiv = document.getElementById('result');
+            const formData = new FormData(form);
+
+            for (let [key, value] of formData.entries()) {
+                if (correctAnswers[key] === value) {
+                    score++;
+                }
+            }
+
+            resultDiv.innerHTML = `<h2>Résultat : ${score}/20</h2>`;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
