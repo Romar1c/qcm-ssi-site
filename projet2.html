@@ -51,234 +51,203 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             display: none;
         }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
     </style>
 </head>
 <body>
     <h1>QCM Mini-Projet 2 : Permissions Linux et Chiffrement</h1>
-    <form id="quizForm">
-        <div class="question">
-            <p>1. Quelle commande ajoute un utilisateur à un groupe secondaire ?</p>
-            <div class="options">
-                <label><input type="radio" name="q1" value="a"> usermod -aG groupe utilisateur</label>
-                <label><input type="radio" name="q1" value="b"> adduser utilisateur groupe</label>
-                <label><input type="radio" name="q1" value="c"> groupadd utilisateur groupe</label>
-                <label><input type="radio" name="q1" value="d"> useradd -g groupe utilisateur</label>
+    <div id="quizContainer">
+        <div class="question" id="questionDiv">
+            <p id="questionText"></p>
+            <div class="options" id="optionsDiv">
             </div>
         </div>
-        <div class="question">
-            <p>2. Quelle commande crée un groupe ?</p>
-            <div class="options">
-                <label><input type="radio" name="q2" value="a"> addgroup</label>
-                <label><input type="radio" name="q2" value="b"> groupadd</label>
-                <label><input type="radio" name="q2" value="c"> newgroup</label>
-                <label><input type="radio" name="q2" value="d"> mkgroup</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>3. Quelle commande affiche les permissions d'un fichier ?</p>
-            <div class="options">
-                <label><input type="radio" name="q3" value="a"> ls -l</label>
-                <label><input type="radio" name="q3" value="b"> ls -a</label>
-                <label><input type="radio" name="q3" value="c"> ls -h</label>
-                <label><input type="radio" name="q3" value="d"> ls -i</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>4. Quel caractère représente un répertoire dans ls -l ?</p>
-            <div class="options">
-                <label><input type="radio" name="q4" value="a"> d</label>
-                <label><input type="radio" name="q4" value="b"> -</label>
-                <label><input type="radio" name="q4" value="c"> l</label>
-                <label><input type="radio" name="q4" value="d"> b</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>5. Quelle lettre signifie 'exécution' dans les permissions ?</p>
-            <div class="options">
-                <label><input type="radio" name="q5" value="a"> x</label>
-                <label><input type="radio" name="q5" value="b"> e</label>
-                <label><input type="radio" name="q5" value="c"> r</label>
-                <label><input type="radio" name="q5" value="d"> w</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>6. Quelle commande modifie les permissions symboliquement ?</p>
-            <div class="options">
-                <label><input type="radio" name="q6" value="a"> chmod u+rwx fichier</label>
-                <label><input type="radio" name="q6" value="b"> chmod 755 fichier</label>
-                <label><input type="radio" name="q6" value="c"> chown utilisateur fichier</label>
-                <label><input type="radio" name="q6" value="d"> chgrp groupe fichier</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>7. Quelle commande change le propriétaire d'un fichier ?</p>
-            <div class="options">
-                <label><input type="radio" name="q7" value="a"> chown</label>
-                <label><input type="radio" name="q7" value="b"> chmod</label>
-                <label><input type="radio" name="q7" value="c"> chgrp</label>
-                <label><input type="radio" name="q7" value="d"> usermod</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>8. Quelle commande change le groupe d'un fichier ?</p>
-            <div class="options">
-                <label><input type="radio" name="q8" value="a"> chgrp</label>
-                <label><input type="radio" name="q8" value="b"> chown</label>
-                <label><input type="radio" name="q8" value="c"> chmod</label>
-                <label><input type="radio" name="q8" value="d"> groupmod</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>9. Quelle commande vérifie l'appartenance d'un utilisateur ?</p>
-            <div class="options">
-                <label><input type="radio" name="q9" value="a"> id utilisateur</label>
-                <label><input type="radio" name="q9" value="b"> whoami</label>
-                <label><input type="radio" name="q9" value="c"> groups</label>
-                <label><input type="radio" name="q9" value="d"> passwd</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>10. Quel algorithme de chiffrement est utilisé avec OpenSSL ?</p>
-            <div class="options">
-                <label><input type="radio" name="q10" value="a"> AES-256-CBC</label>
-                <label><input type="radio" name="q10" value="b"> DES</label>
-                <label><input type="radio" name="q10" value="c"> RSA</label>
-                <label><input type="radio" name="q10" value="d"> MD5</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>11. Quelle option OpenSSL indique le chiffrement ?</p>
-            <div class="options">
-                <label><input type="radio" name="q11" value="a"> -e</label>
-                <label><input type="radio" name="q11" value="b"> -d</label>
-                <label><input type="radio" name="q11" value="c"> -k</label>
-                <label><input type="radio" name="q11" value="d"> -in</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>12. Quelle option spécifie le fichier d'entrée ?</p>
-            <div class="options">
-                <label><input type="radio" name="q12" value="a"> -in</label>
-                <label><input type="radio" name="q12" value="b"> -out</label>
-                <label><input type="radio" name="q12" value="c"> -k</label>
-                <label><input type="radio" name="q12" value="d"> -e</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>13. Quelle option définit la clé ?</p>
-            <div class="options">
-                <label><input type="radio" name="q13" value="a"> -k</label>
-                <label><input type="radio" name="q13" value="b"> -p</label>
-                <label><input type="radio" name="q13" value="c"> -s</label>
-                <label><input type="radio" name="q13" value="d"> -c</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>14. Quel contenu apparaît après chiffrement ?</p>
-            <div class="options">
-                <label><input type="radio" name="q14" value="a"> Caractères illisibles</label>
-                <label><input type="radio" name="q14" value="b"> Texte en clair</label>
-                <label><input type="radio" name="q14" value="c"> Code hexadécimal</label>
-                <label><input type="radio" name="q14" value="d"> Binaire</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>15. Quelle option déchiffre ?</p>
-            <div class="options">
-                <label><input type="radio" name="q15" value="a"> -d</label>
-                <label><input type="radio" name="q15" value="b"> -e</label>
-                <label><input type="radio" name="q15" value="c"> -c</label>
-                <label><input type="radio" name="q15" value="d"> -x</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>16. Quel algorithme est obsolète selon le rapport ?</p>
-            <div class="options">
-                <label><input type="radio" name="q16" value="a"> DES</label>
-                <label><input type="radio" name="q16" value="b"> AES-128</label>
-                <label><input type="radio" name="q16" value="c"> AES-256</label>
-                <label><input type="radio" name="q16" value="d"> RSA</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>17. Que se passe-t-il avec une mauvaise clé de déchiffrement ?</p>
-            <div class="options">
-                <label><input type="radio" name="q17" value="a"> Erreur de déchiffrement</label>
-                <label><input type="radio" name="q17" value="b"> Texte déchiffré incorrect</label>
-                <label><input type="radio" name="q17" value="c"> Fichier vide</label>
-                <label><input type="radio" name="q17" value="d"> Crash du système</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>18. Quelle commande crée un fichier de test ?</p>
-            <div class="options">
-                <label><input type="radio" name="q18" value="a"> echo "Contenu" > fichier</label>
-                <label><input type="radio" name="q18" value="b"> touch fichier</label>
-                <label><input type="radio" name="q18" value="c"> mkdir fichier</label>
-                <label><input type="radio" name="q18" value="d"> cat > fichier</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>19. Quelle commande lit le contenu d'un fichier ?</p>
-            <div class="options">
-                <label><input type="radio" name="q19" value="a"> cat</label>
-                <label><input type="radio" name="q19" value="b"> ls</label>
-                <label><input type="radio" name="q19" value="c"> pwd</label>
-                <label><input type="radio" name="q19" value="d"> cd</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>20. Quel principe est appliqué avec les permissions ?</p>
-            <div class="options">
-                <label><input type="radio" name="q20" value="a"> Principe du moindre privilège</label>
-                <label><input type="radio" name="q20" value="b"> Principe de la séparation des pouvoirs</label>
-                <label><input type="radio" name="q20" value="c"> Principe de l'accès ouvert</label>
-                <label><input type="radio" name="q20" value="d"> Principe de la confidentialité</label>
-            </div>
-        </div>
-        <button type="button" onclick="submitQuiz()">Soumettre le QCM</button>
-    </form>
+        <button id="submitBtn" onclick="checkAnswer()">Valider</button>
+        <button id="nextBtn" onclick="nextQuestion()" style="display:none;">Suivant</button>
+    </div>
     <div id="result"></div>
 
     <script>
-        const correctAnswers = {
-            q1: 'a',
-            q2: 'b',
-            q3: 'a',
-            q4: 'a',
-            q5: 'a',
-            q6: 'a',
-            q7: 'a',
-            q8: 'a',
-            q9: 'a',
-            q10: 'a',
-            q11: 'a',
-            q12: 'a',
-            q13: 'a',
-            q14: 'a',
-            q15: 'a',
-            q16: 'a',
-            q17: 'a',
-            q18: 'a',
-            q19: 'a',
-            q20: 'a'
-        };
-
-        function submitQuiz() {
-            let score = 0;
-            const form = document.getElementById('quizForm');
-            const resultDiv = document.getElementById('result');
-            const formData = new FormData(form);
-
-            for (let [key, value] of formData.entries()) {
-                if (correctAnswers[key] === value) {
-                    score++;
-                }
+        const questions = [
+            {
+                question: "Quelle commande ajoute un utilisateur à un groupe secondaire ?",
+                options: ["usermod -aG groupe utilisateur", "adduser utilisateur groupe", "groupadd utilisateur groupe", "useradd -g groupe utilisateur"],
+                correct: 0,
+                explanation: "usermod -aG ajoute un utilisateur à un groupe secondaire sans supprimer les autres appartenances."
+            },
+            {
+                question: "Quelle commande crée un groupe ?",
+                options: ["addgroup", "groupadd", "newgroup", "mkgroup"],
+                correct: 1,
+                explanation: "groupadd crée un nouveau groupe dans le système."
+            },
+            {
+                question: "Quelle commande affiche les permissions d'un fichier ?",
+                options: ["ls -l", "ls -a", "ls -h", "ls -i"],
+                correct: 0,
+                explanation: "ls -l affiche les détails des fichiers, incluant les permissions."
+            },
+            {
+                question: "Quel caractère représente un répertoire dans ls -l ?",
+                options: ["d", "-", "l", "b"],
+                correct: 0,
+                explanation: "Le premier caractère 'd' indique que c'est un répertoire."
+            },
+            {
+                question: "Quelle lettre signifie 'exécution' dans les permissions ?",
+                options: ["x", "e", "r", "w"],
+                correct: 0,
+                explanation: "'x' signifie le droit d'exécution pour les fichiers ou d'accès pour les répertoires."
+            },
+            {
+                question: "Quelle commande modifie les permissions symboliquement ?",
+                options: ["chmod u+rwx fichier", "chmod 755 fichier", "chown utilisateur fichier", "chgrp groupe fichier"],
+                correct: 0,
+                explanation: "chmod avec des lettres (u, g, o) et symboles (+, -, =) modifie les permissions de manière symbolique."
+            },
+            {
+                question: "Quelle commande change le propriétaire d'un fichier ?",
+                options: ["chown", "chmod", "chgrp", "usermod"],
+                correct: 0,
+                explanation: "chown change le propriétaire et/ou le groupe propriétaire d'un fichier."
+            },
+            {
+                question: "Quelle commande change le groupe d'un fichier ?",
+                options: ["chgrp", "chown", "chmod", "groupmod"],
+                correct: 0,
+                explanation: "chgrp change le groupe propriétaire d'un fichier."
+            },
+            {
+                question: "Quelle commande vérifie l'appartenance d'un utilisateur ?",
+                options: ["id utilisateur", "whoami", "groups", "passwd"],
+                correct: 0,
+                explanation: "id affiche les informations d'identification d'un utilisateur, incluant les groupes."
+            },
+            {
+                question: "Quel algorithme de chiffrement est utilisé avec OpenSSL ?",
+                options: ["AES-256-CBC", "DES", "RSA", "MD5"],
+                correct: 0,
+                explanation: "AES-256-CBC est un algorithme de chiffrement symétrique couramment utilisé."
+            },
+            {
+                question: "Quelle option OpenSSL indique le chiffrement ?",
+                options: ["-e", "-d", "-k", "-in"],
+                correct: 0,
+                explanation: "-e spécifie une opération de chiffrement."
+            },
+            {
+                question: "Quelle option spécifie le fichier d'entrée ?",
+                options: ["-in", "-out", "-k", "-e"],
+                correct: 0,
+                explanation: "-in spécifie le fichier source pour le chiffrement/déchiffrement."
+            },
+            {
+                question: "Quelle option définit la clé ?",
+                options: ["-k", "-p", "-s", "-c"],
+                correct: 0,
+                explanation: "-k définit la clé de chiffrement (mot de passe)."
+            },
+            {
+                question: "Quel contenu apparaît après chiffrement ?",
+                options: ["Caractères illisibles", "Texte en clair", "Code hexadécimal", "Binaire"],
+                correct: 0,
+                explanation: "Le chiffrement transforme le texte en données illisibles."
+            },
+            {
+                question: "Quelle option déchiffre ?",
+                options: ["-d", "-e", "-c", "-x"],
+                correct: 0,
+                explanation: "-d spécifie une opération de déchiffrement."
+            },
+            {
+                question: "Quel algorithme est obsolète selon le rapport ?",
+                options: ["DES", "AES-128", "AES-256", "RSA"],
+                correct: 0,
+                explanation: "DES est considéré comme obsolète en raison de sa faiblesse cryptographique."
+            },
+            {
+                question: "Que se passe-t-il avec une mauvaise clé de déchiffrement ?",
+                options: ["Erreur de déchiffrement", "Texte déchiffré incorrect", "Fichier vide", "Crash du système"],
+                correct: 0,
+                explanation: "OpenSSL retourne une erreur si la clé ne correspond pas."
+            },
+            {
+                question: "Quelle commande crée un fichier de test ?",
+                options: ["echo \"Contenu\" > fichier", "touch fichier", "mkdir fichier", "cat > fichier"],
+                correct: 0,
+                explanation: "echo redirige le texte vers un fichier, le créant s'il n'existe pas."
+            },
+            {
+                question: "Quelle commande lit le contenu d'un fichier ?",
+                options: ["cat", "ls", "pwd", "cd"],
+                correct: 0,
+                explanation: "cat affiche le contenu d'un fichier."
+            },
+            {
+                question: "Quel principe est appliqué avec les permissions ?",
+                options: ["Principe du moindre privilège", "Principe de la séparation des pouvoirs", "Principe de l'accès ouvert", "Principe de la confidentialité"],
+                correct: 0,
+                explanation: "Le principe du moindre privilège donne seulement les droits nécessaires."
             }
+        ];
 
-            resultDiv.innerHTML = `<h2>Résultat : ${score}/20</h2>`;
-            resultDiv.style.display = 'block';
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').textContent = `${currentQuestion + 1}. ${q.question}`;
+            const optionsDiv = document.getElementById('optionsDiv');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="answer" value="${index}"> ${option}`;
+                optionsDiv.appendChild(label);
+            });
+            document.getElementById('submitBtn').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
         }
+
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected) {
+                alert('Veuillez sélectionner une réponse.');
+                return;
+            }
+            const answer = parseInt(selected.value);
+            const q = questions[currentQuestion];
+            const resultDiv = document.getElementById('result');
+            if (answer === q.correct) {
+                resultDiv.innerHTML = `<p class="correct">Correct !</p><p>${q.explanation}</p>`;
+                score++;
+            } else {
+                resultDiv.innerHTML = `<p class="incorrect">Incorrect. La bonne réponse était : ${q.options[q.correct]}</p><p>${q.explanation}</p>`;
+            }
+            resultDiv.style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function showFinalScore() {
+            document.getElementById('quizContainer').innerHTML = `<h2>QCM terminé !</h2><p>Votre score : ${score}/${questions.length}</p>`;
+        }
+
+        loadQuestion();
     </script>
 </body>
 </html>

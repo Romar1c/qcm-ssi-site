@@ -51,234 +51,203 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             display: none;
         }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
     </style>
 </head>
 <body>
     <h1>QCM Mini-Projet 4 : Firewall et IDS</h1>
-    <form id="quizForm">
-        <div class="question">
-            <p>1. Quelle commande vide les règles iptables ?</p>
-            <div class="options">
-                <label><input type="radio" name="q1" value="a"> iptables -F</label>
-                <label><input type="radio" name="q1" value="b"> iptables -L</label>
-                <label><input type="radio" name="q1" value="c"> iptables -P</label>
-                <label><input type="radio" name="q1" value="d"> iptables -A</label>
+    <div id="quizContainer">
+        <div class="question" id="questionDiv">
+            <p id="questionText"></p>
+            <div class="options" id="optionsDiv">
             </div>
         </div>
-        <div class="question">
-            <p>2. Quelle politique par défaut rejette tout trafic entrant ?</p>
-            <div class="options">
-                <label><input type="radio" name="q2" value="a"> iptables -P INPUT DROP</label>
-                <label><input type="radio" name="q2" value="b"> iptables -P INPUT ACCEPT</label>
-                <label><input type="radio" name="q2" value="c"> iptables -P OUTPUT DROP</label>
-                <label><input type="radio" name="q2" value="d"> iptables -P FORWARD DROP</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>3. Quelle règle autorise SSH ?</p>
-            <div class="options">
-                <label><input type="radio" name="q3" value="a"> iptables -A INPUT -p tcp --dport 22 -j ACCEPT</label>
-                <label><input type="radio" name="q3" value="b"> iptables -A INPUT -p udp --dport 22 -j ACCEPT</label>
-                <label><input type="radio" name="q3" value="c"> iptables -A OUTPUT -p tcp --dport 22 -j ACCEPT</label>
-                <label><input type="radio" name="q3" value="d"> iptables -P INPUT ACCEPT</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>4. Quelle règle autorise le trafic loopback ?</p>
-            <div class="options">
-                <label><input type="radio" name="q4" value="a"> iptables -A INPUT -i lo -j ACCEPT</label>
-                <label><input type="radio" name="q4" value="b"> iptables -A INPUT -o lo -j ACCEPT</label>
-                <label><input type="radio" name="q4" value="c"> iptables -A OUTPUT -i lo -j ACCEPT</label>
-                <label><input type="radio" name="q4" value="d"> iptables -P INPUT ACCEPT</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>5. Quelle plage réseau est autorisée ?</p>
-            <div class="options">
-                <label><input type="radio" name="q5" value="a"> 192.168.56.0/24</label>
-                <label><input type="radio" name="q5" value="b"> 192.168.1.0/24</label>
-                <label><input type="radio" name="q5" value="c"> 10.0.2.0/24</label>
-                <label><input type="radio" name="q5" value="d"> 172.16.0.0/16</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>6. Quel port est bloqué explicitement ?</p>
-            <div class="options">
-                <label><input type="radio" name="q6" value="a"> 3389 (RDP)</label>
-                <label><input type="radio" name="q6" value="b"> 80 (HTTP)</label>
-                <label><input type="radio" name="q6" value="c"> 22 (SSH)</label>
-                <label><input type="radio" name="q6" value="d"> 443 (HTTPS)</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>7. Quel port est autorisé ?</p>
-            <div class="options">
-                <label><input type="radio" name="q7" value="a"> 80 (HTTP)</label>
-                <label><input type="radio" name="q7" value="b"> 3389 (RDP)</label>
-                <label><input type="radio" name="q7" value="c"> 21 (FTP)</label>
-                <label><input type="radio" name="q7" value="d"> 25 (SMTP)</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>8. Quelle commande sauvegarde les règles iptables ?</p>
-            <div class="options">
-                <label><input type="radio" name="q8" value="a"> iptables-save > /etc/iptables/rules.v4</label>
-                <label><input type="radio" name="q8" value="b"> iptables-restore < rules.v4</label>
-                <label><input type="radio" name="q8" value="c"> iptables -L > rules.v4</label>
-                <label><input type="radio" name="q8" value="d"> iptables -S > rules.v4</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>9. Quel paquet rend les règles persistantes ?</p>
-            <div class="options">
-                <label><input type="radio" name="q9" value="a"> iptables-persistent</label>
-                <label><input type="radio" name="q9" value="b"> netfilter-persistent</label>
-                <label><input type="radio" name="q9" value="c"> ufw</label>
-                <label><input type="radio" name="q9" value="d"> firewalld</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>10. Quel IDS est installé ?</p>
-            <div class="options">
-                <label><input type="radio" name="q10" value="a"> Snort 3</label>
-                <label><input type="radio" name="q10" value="b"> Snort 2</label>
-                <label><input type="radio" name="q10" value="c"> Suricata</label>
-                <label><input type="radio" name="q10" value="d"> Bro</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>11. Quel fichier de configuration Snort est utilisé ?</p>
-            <div class="options">
-                <label><input type="radio" name="q11" value="a"> snort.lua</label>
-                <label><input type="radio" name="q11" value="b"> snort.conf</label>
-                <label><input type="radio" name="q11" value="c"> snort.yaml</label>
-                <label><input type="radio" name="q11" value="d"> snort.ini</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>12. Quel mode est activé sur l'interface pour l'IDS ?</p>
-            <div class="options">
-                <label><input type="radio" name="q12" value="a"> Promiscuité</label>
-                <label><input type="radio" name="q12" value="b"> Monitor</label>
-                <label><input type="radio" name="q12" value="c"> Managed</label>
-                <label><input type="radio" name="q12" value="d"> Unmanaged</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>13. Quelle commande désactive les pare-feux pour les tests ?</p>
-            <div class="options">
-                <label><input type="radio" name="q13" value="a"> iptables -F et ufw disable</label>
-                <label><input type="radio" name="q13" value="b"> systemctl stop iptables</label>
-                <label><input type="radio" name="q13" value="c"> service iptables stop</label>
-                <label><input type="radio" name="q13" value="d"> firewall-cmd --disable</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>14. Quelle chaîne traite le trafic entrant ?</p>
-            <div class="options">
-                <label><input type="radio" name="q14" value="a"> INPUT</label>
-                <label><input type="radio" name="q14" value="b"> OUTPUT</label>
-                <label><input type="radio" name="q14" value="c"> FORWARD</label>
-                <label><input type="radio" name="q14" value="d"> PREROUTING</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>15. Quelle chaîne traite le trafic sortant ?</p>
-            <div class="options">
-                <label><input type="radio" name="q15" value="a"> OUTPUT</label>
-                <label><input type="radio" name="q15" value="b"> INPUT</label>
-                <label><input type="radio" name="q15" value="c"> FORWARD</label>
-                <label><input type="radio" name="q15" value="d"> POSTROUTING</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>16. Quelle chaîne traite le trafic traversant ?</p>
-            <div class="options">
-                <label><input type="radio" name="q16" value="a"> FORWARD</label>
-                <label><input type="radio" name="q16" value="b"> INPUT</label>
-                <label><input type="radio" name="q16" value="c"> OUTPUT</label>
-                <label><input type="radio" name="q16" value="d"> NAT</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>17. Quel état Nmap indique un port bloqué ?</p>
-            <div class="options">
-                <label><input type="radio" name="q17" value="a"> Filtered</label>
-                <label><input type="radio" name="q17" value="b"> Closed</label>
-                <label><input type="radio" name="q17" value="c"> Open</label>
-                <label><input type="radio" name="q17" value="d"> Unfiltered</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>18. Quelle commande teste la connectivité ?</p>
-            <div class="options">
-                <label><input type="radio" name="q18" value="a"> ping</label>
-                <label><input type="radio" name="q18" value="b"> traceroute</label>
-                <label><input type="radio" name="q18" value="c"> nslookup</label>
-                <label><input type="radio" name="q18" value="d"> dig</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>19. Quel répertoire contient les règles sauvegardées ?</p>
-            <div class="options">
-                <label><input type="radio" name="q19" value="a"> /etc/iptables/</label>
-                <label><input type="radio" name="q19" value="b"> /etc/firewall/</label>
-                <label><input type="radio" name="q19" value="c"> /var/lib/iptables/</label>
-                <label><input type="radio" name="q19" value="d"> /usr/share/iptables/</label>
-            </div>
-        </div>
-        <div class="question">
-            <p>20. Quel est le rôle d'un IDS ?</p>
-            <div class="options">
-                <label><input type="radio" name="q20" value="a"> Détecter les intrusions</label>
-                <label><input type="radio" name="q20" value="b"> Bloquer les attaques</label>
-                <label><input type="radio" name="q20" value="c"> Chiffrer le trafic</label>
-                <label><input type="radio" name="q20" value="d"> Analyser les logs</label>
-            </div>
-        </div>
-        <button type="button" onclick="submitQuiz()">Soumettre le QCM</button>
-    </form>
+        <button id="submitBtn" onclick="checkAnswer()">Valider</button>
+        <button id="nextBtn" onclick="nextQuestion()" style="display:none;">Suivant</button>
+    </div>
     <div id="result"></div>
 
     <script>
-        const correctAnswers = {
-            q1: 'a',
-            q2: 'a',
-            q3: 'a',
-            q4: 'a',
-            q5: 'a',
-            q6: 'a',
-            q7: 'a',
-            q8: 'a',
-            q9: 'a',
-            q10: 'a',
-            q11: 'a',
-            q12: 'a',
-            q13: 'a',
-            q14: 'a',
-            q15: 'a',
-            q16: 'a',
-            q17: 'a',
-            q18: 'a',
-            q19: 'a',
-            q20: 'a'
-        };
-
-        function submitQuiz() {
-            let score = 0;
-            const form = document.getElementById('quizForm');
-            const resultDiv = document.getElementById('result');
-            const formData = new FormData(form);
-
-            for (let [key, value] of formData.entries()) {
-                if (correctAnswers[key] === value) {
-                    score++;
-                }
+        const questions = [
+            {
+                question: "Quelle commande vide les règles iptables ?",
+                options: ["iptables -F", "iptables -L", "iptables -P", "iptables -A"],
+                correct: 0,
+                explanation: "iptables -F supprime toutes les règles existantes."
+            },
+            {
+                question: "Quelle politique par défaut rejette tout trafic entrant ?",
+                options: ["iptables -P INPUT DROP", "iptables -P INPUT ACCEPT", "iptables -P OUTPUT DROP", "iptables -P FORWARD DROP"],
+                correct: 0,
+                explanation: "DROP rejette silencieusement les paquets entrants non autorisés."
+            },
+            {
+                question: "Quelle règle autorise SSH ?",
+                options: ["iptables -A INPUT -p tcp --dport 22 -j ACCEPT", "iptables -A INPUT -p udp --dport 22 -j ACCEPT", "iptables -A OUTPUT -p tcp --dport 22 -j ACCEPT", "iptables -P INPUT ACCEPT"],
+                correct: 0,
+                explanation: "Cette règle autorise le trafic TCP entrant sur le port 22 (SSH)."
+            },
+            {
+                question: "Quelle règle autorise le trafic loopback ?",
+                options: ["iptables -A INPUT -i lo -j ACCEPT", "iptables -A INPUT -o lo -j ACCEPT", "iptables -A OUTPUT -i lo -j ACCEPT", "iptables -P INPUT ACCEPT"],
+                correct: 0,
+                explanation: "L'interface loopback (lo) permet les communications internes."
+            },
+            {
+                question: "Quelle plage réseau est autorisée ?",
+                options: ["192.168.56.0/24", "192.168.1.0/24", "10.0.2.0/24", "172.16.0.0/16"],
+                correct: 0,
+                explanation: "Cette plage correspond au réseau local VirtualBox."
+            },
+            {
+                question: "Quel port est bloqué explicitement ?",
+                options: ["3389 (RDP)", "80 (HTTP)", "22 (SSH)", "443 (HTTPS)"],
+                correct: 0,
+                explanation: "RDP utilise le port 3389, souvent considéré comme un risque."
+            },
+            {
+                question: "Quel port est autorisé ?",
+                options: ["80 (HTTP)", "3389 (RDP)", "21 (FTP)", "25 (SMTP)"],
+                correct: 0,
+                explanation: "HTTP utilise le port 80 pour les communications web."
+            },
+            {
+                question: "Quelle commande sauvegarde les règles iptables ?",
+                options: ["iptables-save > /etc/iptables/rules.v4", "iptables-restore < rules.v4", "iptables -L > rules.v4", "iptables -S > rules.v4"],
+                correct: 0,
+                explanation: "iptables-save exporte les règles dans un format lisible."
+            },
+            {
+                question: "Quel paquet rend les règles persistantes ?",
+                options: ["iptables-persistent", "netfilter-persistent", "ufw", "firewalld"],
+                correct: 0,
+                explanation: "iptables-persistent sauvegarde et restaure automatiquement les règles."
+            },
+            {
+                question: "Quel IDS est installé ?",
+                options: ["Snort 3", "Snort 2", "Suricata", "Bro"],
+                correct: 0,
+                explanation: "Snort 3 est la version actuelle utilisée pour la détection d'intrusions."
+            },
+            {
+                question: "Quel fichier de configuration Snort est utilisé ?",
+                options: ["snort.lua", "snort.conf", "snort.yaml", "snort.ini"],
+                correct: 0,
+                explanation: "Snort 3 utilise un fichier de configuration Lua."
+            },
+            {
+                question: "Quel mode est activé sur l'interface pour l'IDS ?",
+                options: ["Promiscuité", "Monitor", "Managed", "Unmanaged"],
+                correct: 0,
+                explanation: "Le mode promiscuité permet de capturer tout le trafic réseau."
+            },
+            {
+                question: "Quelle commande désactive les pare-feux pour les tests ?",
+                options: ["iptables -F et ufw disable", "systemctl stop iptables", "service iptables stop", "firewall-cmd --disable"],
+                correct: 0,
+                explanation: "Ces commandes vident les règles iptables et désactivent UFW."
+            },
+            {
+                question: "Quelle chaîne traite le trafic entrant ?",
+                options: ["INPUT", "OUTPUT", "FORWARD", "PREROUTING"],
+                correct: 0,
+                explanation: "INPUT traite les paquets destinés à la machine locale."
+            },
+            {
+                question: "Quelle chaîne traite le trafic sortant ?",
+                options: ["OUTPUT", "INPUT", "FORWARD", "POSTROUTING"],
+                correct: 0,
+                explanation: "OUTPUT traite les paquets générés par la machine locale."
+            },
+            {
+                question: "Quelle chaîne traite le trafic traversant ?",
+                options: ["FORWARD", "INPUT", "OUTPUT", "NAT"],
+                correct: 0,
+                explanation: "FORWARD traite les paquets routés à travers la machine."
+            },
+            {
+                question: "Quel état Nmap indique un port bloqué ?",
+                options: ["Filtered", "Closed", "Open", "Unfiltered"],
+                correct: 0,
+                explanation: "Filtered signifie que le port est bloqué par un firewall."
+            },
+            {
+                question: "Quelle commande teste la connectivité ?",
+                options: ["ping", "traceroute", "nslookup", "dig"],
+                correct: 0,
+                explanation: "ping envoie des paquets ICMP pour tester la connectivité."
+            },
+            {
+                question: "Quel répertoire contient les règles sauvegardées ?",
+                options: ["/etc/iptables/", "/etc/firewall/", "/var/lib/iptables/", "/usr/share/iptables/"],
+                correct: 0,
+                explanation: "Les règles iptables sont généralement sauvegardées dans /etc/iptables/."
+            },
+            {
+                question: "Quel est le rôle d'un IDS ?",
+                options: ["Détecter les intrusions", "Bloquer les attaques", "Chiffrer le trafic", "Analyser les logs"],
+                correct: 0,
+                explanation: "Un IDS surveille le réseau pour détecter les activités suspectes."
             }
+        ];
 
-            resultDiv.innerHTML = `<h2>Résultat : ${score}/20</h2>`;
-            resultDiv.style.display = 'block';
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').textContent = `${currentQuestion + 1}. ${q.question}`;
+            const optionsDiv = document.getElementById('optionsDiv');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="answer" value="${index}"> ${option}`;
+                optionsDiv.appendChild(label);
+            });
+            document.getElementById('submitBtn').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
         }
+
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected) {
+                alert('Veuillez sélectionner une réponse.');
+                return;
+            }
+            const answer = parseInt(selected.value);
+            const q = questions[currentQuestion];
+            const resultDiv = document.getElementById('result');
+            if (answer === q.correct) {
+                resultDiv.innerHTML = `<p class="correct">Correct !</p><p>${q.explanation}</p>`;
+                score++;
+            } else {
+                resultDiv.innerHTML = `<p class="incorrect">Incorrect. La bonne réponse était : ${q.options[q.correct]}</p><p>${q.explanation}</p>`;
+            }
+            resultDiv.style.display = 'block';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function showFinalScore() {
+            document.getElementById('quizContainer').innerHTML = `<h2>QCM terminé !</h2><p>Votre score : ${score}/${questions.length}</p>`;
+        }
+
+        loadQuestion();
     </script>
 </body>
 </html>
